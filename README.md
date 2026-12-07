@@ -1,20 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ADV Player
 
-# Run and deploy your AI Studio app
+ブログ記事などのテキストから会話劇形式のアドベンチャーゲーム風UIを生成・再生するWebアプリケーションです。
 
-This contains everything you need to run your app locally.
+## 主な機能
 
-View your app in AI Studio: https://ai.studio/apps/2f70a4ea-dac0-4886-b3ad-8df9f85bb64f
+- 記事内のシナリオタグ（`【タイトル】`、`【シーン名】`、`キャラ名: セリフ` など）を自動解析して会話劇として再生
+- キャラクター・背景シーン・アイテムなどのアセット設定管理
+- 外部ブログ記事URLやリファラー連携による自動読み込み・再生
+- URLクエリによるシネマモード（`mode=cinema`）・オート進行・ループ再生などの制御
 
-## Run Locally
+## ローカル実行
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev
+```
 
+## ビルド
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run build
+```
