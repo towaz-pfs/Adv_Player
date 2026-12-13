@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.5
  */
 
-export const DEFAULT_VISUNOV_APP_URL = 'https://towaz-pfs.github.io/VisuNov/';
+export const DEFAULT_APP_URL = 'https://towaz-pfs.github.io/Adv_Player/';
 
 /**
  * Encode a UTF-8 string (including Japanese/multibyte characters) into URL-safe Base64
@@ -45,6 +45,7 @@ export function decodeUrlSafeBase64(encoded: string): string {
 /**
  * Extract note.com article ID from:
  * - https://note.com/{user}/n/{id}
+ * - https://note.com/notes/{id}
  * - https://note.com/n/{id}
  * - https://note.com/api/v3/notes/{id}
  */
@@ -52,13 +53,15 @@ export function extractNoteId(input: string): string | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
   const match = trimmed.match(
-    /^https?:\/\/(?:www\.)?note\.com\/(?:(?:[^/?#]+\/)?n\/|api\/v3\/notes\/)(n?[a-zA-Z0-9]+)/i
+    /^https?:\/\/(?:www\.)?note\.com\/(?:(?:[^/?#]+\/)?n\/|notes\/|api\/v3\/notes\/)(n?[a-zA-Z0-9]+)/i
   );
   return match ? match[1] : null;
 }
 
 /**
- * Resolve a ?n= query parameter value into a canonical note.com article URL.
+ * Resolve a ?n= query parameter value into note.com's official ID redirect URL (https://note.com/notes/{id}).
+ * Note: https://note.com/n/{id} without a username returns 404, whereas https://note.com/notes/{id}
+ * returns HTTP 301 to https://note.com/{user}/n/{id}.
  */
 export function resolveNoteIdToUrl(rawNoteId: string): { noteId: string; url: string } | null {
   const trimmed = rawNoteId.trim();
@@ -67,13 +70,13 @@ export function resolveNoteIdToUrl(rawNoteId: string): { noteId: string; url: st
   // If a full note.com URL was accidentally passed into ?n=, extract the ID cleanly
   const fromUrl = extractNoteId(trimmed);
   if (fromUrl) {
-    return { noteId: fromUrl, url: `https://note.com/n/${fromUrl}` };
+    return { noteId: fromUrl, url: `https://note.com/notes/${fromUrl}` };
   }
 
   // Otherwise validate as a clean note article ID (alphanumeric/underscore/hyphen)
   const sanitized = trimmed.replace(/^\/+|\/+$/g, '');
   if (/^[a-zA-Z0-9_-]+$/.test(sanitized)) {
-    return { noteId: sanitized, url: `https://note.com/n/${sanitized}` };
+    return { noteId: sanitized, url: `https://note.com/notes/${sanitized}` };
   }
 
   return null;
@@ -156,15 +159,36 @@ export function resolveStartupTargetUrl(searchParams: URLSearchParams): Resolved
 
 /**
  * Determine the base URL used for generated playback links.
- * Defaults to https://towaz-pfs.github.io/VisuNov/ (or VITE_APP_URL if configured).
+ * On any deployed host (e.g. https://micchy-ken.github.io/Adv_Player/), uses the live deployed address.
+ * In local dev / AI Studio preview, uses VITE_APP_URL if set, falling back to DEFAULT_APP_URL.
  */
 export function getShareAppBaseUrl(): string {
+  if (typeof window !== 'undefined') {
+    const { hostname, origin, pathname } = window.location;
+    const isLocalOrPreview =
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname.endsWith('.run.app');
+
+    if (!isLocalOrPreview) {
+      const normalizedPath =
+        !pathname || pathname === '/'
+          ? '/'
+          : pathname.endsWith('/')
+            ? pathname
+            : /\.[^/]+$/.test(pathname)
+              ? pathname.replace(/[^/]+$/, '')
+              : `${pathname}/`;
+      return `${origin}${normalizedPath}`;
+    }
+  }
+
   const envUrl = (import.meta as any).env?.VITE_APP_URL as string | undefined;
   if (envUrl && /^https?:\/\//i.test(envUrl.trim())) {
     const trimmed = envUrl.trim();
     return trimmed.endsWith('/') ? trimmed : `${trimmed}/`;
   }
-  return DEFAULT_VISUNOV_APP_URL;
+  return DEFAULT_APP_URL;
 }
 
 export interface GeneratedPlaybackLinks {
