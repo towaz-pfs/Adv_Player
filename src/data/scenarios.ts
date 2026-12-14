@@ -71,6 +71,10 @@ import KamuParkBgUrl from '../assets/images/kamu_park_bg_1796131073417.jpg';
 import KamuTownBgUrl from '../assets/images/kamu_town_bg_1796131073211.jpg';
 import AnimeAtsushiUrl from '../assets/images/anime_atsushi_portrait_1796131364077.jpg';
 
+import PressConferenceBgUrl from '../assets/images/press_conference_bg_1797236180840.jpg';
+import PresidentWhiteSuitUrl from '../assets/images/president_white_suit_1797236180356.jpg';
+import FemaleReporterGlassesUrl from '../assets/images/female_reporter_glasses_1797236181840.jpg';
+
 export const DEFAULT_SCENARIOS: Record<string, ScenarioConfig> = {
   "汎用": {
     id: "汎用",
@@ -423,6 +427,30 @@ export const DEFAULT_SCENARIOS: Record<string, ScenarioConfig> = {
     scenes: {
       "標準": StudyRoomBgUrl,
       "勉強部屋": StudyRoomBgUrl
+    }
+  },
+  "妄想会見": {
+    id: "妄想会見",
+    themeColor: "indigo",
+    characters: {
+      "社長": {
+        key: "社長",
+        displayName: "社長",
+        avatarUrl: PresidentWhiteSuitUrl,
+        color: "#d97706", // amber-600
+        position: "left"
+      },
+      "女記者": {
+        key: "女記者",
+        displayName: "女記者",
+        avatarUrl: FemaleReporterGlassesUrl,
+        color: "#2563eb", // blue-600
+        position: "right"
+      }
+    },
+    scenes: {
+      "標準": PressConferenceBgUrl,
+      "会見会場": PressConferenceBgUrl
     }
   }
 };
