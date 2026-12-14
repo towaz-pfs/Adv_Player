@@ -50,8 +50,41 @@ import MaruoUrl from '../assets/images/anime_maruo_construction_1784271472923.jp
 import MaruoAfterUrl from '../assets/images/anime_maruo_after_handsome_1784271485663.jpg';
 import AnimeDetectiveShojiUrl from '../assets/images/anime_detective_shoji_1784274378913.jpg';
 import AnimeMedievalVillageBgUrl from '../assets/images/anime_medieval_village_bg_1784763737965.jpg';
-import AnimeWizardJeanUrl from '../assets/images/anime_wizard_jean_1784763752830.jpg';
-import AnimeBoyIssueUrl from '../assets/images/anime_boy_issue_1784763761662.jpg';
+import AnimeWizardJeanUrl from '../assets/images/jean_black_mage_1797236909632.jpg';
+import JeanBoyhoodApprenticeUrl from '../assets/images/jean_boyhood_apprentice_1797257640484.jpg';
+import AnimeBoyIssueUrl from '../assets/images/issue_tied_hair_1797236911771.jpg';
+import AnimeGirlIssueUrl from '../assets/images/issue_female_form_1797236910953.jpg';
+import DindElderButlerUrl from '../assets/images/dind_elder_butler_1797237358033.jpg';
+import WolfBlackCrowUrl from '../assets/images/wolf_black_crow_1797237359063.jpg';
+import TedMedievalRuffianUrl from '../assets/images/ted_medieval_ruffian_1797237360247.jpg';
+import GiriHoodedMageUrl from '../assets/images/giri_hooded_mage_1797237361729.jpg';
+import TeraSilverExecutiveUrl from '../assets/images/tera_silver_executive_1797237362107.jpg';
+import NiarieSilverSisterUrl from '../assets/images/niarie_silver_sister_1797237364977.jpg';
+import GoddessIshuilUrl from '../assets/images/goddess_ishuil_portrait_1797237878857.jpg';
+import DemonRealmBeastUrl from '../assets/images/demon_realm_beast_1797237880250.jpg';
+import IssueGuestroomDayUrl from '../assets/images/issue_guestroom_day_1797237882028.jpg';
+import IssueGuestroomNightUrl from '../assets/images/issue_guestroom_night_1797237881198.jpg';
+import IssueBackyardMorningUrl from '../assets/images/issue_backyard_morning_1797237882199.jpg';
+import DindStudyDayUrl from '../assets/images/dind_study_day_1797237882960.jpg';
+import DindStudySunsetUrl from '../assets/images/dind_study_sunset_1797253967068.jpg';
+import IssueHouseRoadUrl from '../assets/images/issue_house_road_1797253967997.jpg';
+import DeepGreenForestUrl from '../assets/images/deep_green_forest_1797253968533.jpg';
+import ForestManaVisionUrl from '../assets/images/forest_mana_vision_1797253974371.jpg';
+import ClearForestLakeUrl from '../assets/images/clear_forest_lake_1797253972193.jpg';
+import PitchDarkForestUrl from '../assets/images/pitch_dark_forest_1797253970756.jpg';
+import ScorchedBlackForestUrl from '../assets/images/scorched_black_forest_1797254325511.jpg';
+import AirshipDeckSunsetUrl from '../assets/images/airship_deck_sunset_1797254329219.jpg';
+import TedMansionFireUrl from '../assets/images/ted_mansion_fire_1797254329575.jpg';
+import IshuilTempleRuinsUrl from '../assets/images/ishuil_temple_ruins_1797254331693.jpg';
+import IshuilTempleAltarUrl from '../assets/images/ishuil_temple_altar_1797254332124.jpg';
+import StoneOfRuinUrl from '../assets/images/stone_of_ruin_1797254850308.jpg';
+import StoneOfRuinPendantUrl from '../assets/images/stone_of_ruin_pendant_1797254848694.jpg';
+import DragonGateEmblemUrl from '../assets/images/dragon_gate_emblem_1797254848111.jpg';
+import IssueHairTieUrl from '../assets/images/issue_hair_tie_1797254850334.jpg';
+import PlushJeanDollUrl from '../assets/images/plush_jean_doll_1797254852393.jpg';
+import ChalkBlackboardManaUrl from '../assets/images/chalk_blackboard_mana_1797254850342.jpg';
+import RitualSilverDaggerUrl from '../assets/images/ritual_silver_dagger_1797255213836.jpg';
+import MagicCommunicationMirrorUrl from '../assets/images/magic_communication_mirror_1797255215515.jpg';
 
 import CastleTownEmptyUrl from '../assets/images/castle_town_empty_1782344247711.jpg';
 import FantasyGreatswordUrl from '../assets/images/fantasy_greatsword_1782344266255.jpg';
@@ -391,18 +424,145 @@ export const DEFAULT_SCENARIOS: Record<string, ScenarioConfig> = {
         color: "#6d28d9", // violet-700
         position: "left"
       },
+      "ジーン（少年）": {
+        key: "ジーン（少年）",
+        displayName: "ジーン（少年）",
+        avatarUrl: JeanBoyhoodApprenticeUrl,
+        color: "#6366f1", // indigo-500
+        position: "left"
+      },
       "イシュー": {
         key: "イシュー",
         displayName: "イシュー",
         avatarUrl: AnimeBoyIssueUrl,
         color: "#38bdf8", // sky-400
         position: "right"
+      },
+      "イシュー（女）": {
+        key: "イシュー（女）",
+        displayName: "イシュー（女）",
+        avatarUrl: AnimeGirlIssueUrl,
+        color: "#fb7185", // rose-400
+        position: "right"
+      },
+      "ディンド": {
+        key: "ディンド",
+        displayName: "ディンド",
+        avatarUrl: DindElderButlerUrl,
+        color: "#64748b", // slate-500
+        position: "left"
+      },
+      "ヴォルフ": {
+        key: "ヴォルフ",
+        displayName: "ヴォルフ",
+        avatarUrl: WolfBlackCrowUrl,
+        color: "#334155", // slate-700
+        position: "right"
+      },
+      "テッド": {
+        key: "テッド",
+        displayName: "テッド",
+        avatarUrl: TedMedievalRuffianUrl,
+        color: "#b45309", // amber-700
+        position: "right"
+      },
+      "ギリ": {
+        key: "ギリ",
+        displayName: "ギリ",
+        avatarUrl: GiriHoodedMageUrl,
+        color: "#4c1d95", // violet-900
+        position: "right"
+      },
+      "テラ": {
+        key: "テラ",
+        displayName: "テラ",
+        avatarUrl: TeraSilverExecutiveUrl,
+        color: "#2563eb", // blue-600
+        position: "right"
+      },
+      "ナイアリー": {
+        key: "ナイアリー",
+        displayName: "ナイアリー",
+        avatarUrl: NiarieSilverSisterUrl,
+        color: "#94a3b8", // slate-400
+        position: "left"
+      },
+      "女神イシュイル": {
+        key: "女神イシュイル",
+        displayName: "女神イシュイル",
+        avatarUrl: GoddessIshuilUrl,
+        color: "#e2e8f0", // slate-200
+        position: "left"
+      },
+      "魔界の獣": {
+        key: "魔界の獣",
+        displayName: "魔界の獣",
+        avatarUrl: DemonRealmBeastUrl,
+        color: "#1e1b4b", // indigo-950
+        position: "right"
       }
     },
     scenes: {
       "標準": AnimeMedievalVillageBgUrl,
       "中世の田舎町": AnimeMedievalVillageBgUrl,
-      "黒い森": AnimeMedievalForestBgUrl
+      "黒い森": AnimeMedievalForestBgUrl,
+      "イシューの家の客室（昼）": IssueGuestroomDayUrl,
+      "イシューの家の客室（夜）": IssueGuestroomNightUrl,
+      "イシューの家の裏庭（朝・昼）": IssueBackyardMorningUrl,
+      "ディンドの書斎（昼）": DindStudyDayUrl,
+      "ディンドの書斎（夕暮れ）": DindStudySunsetUrl,
+      "イシューの家の前・街道（朝）": IssueHouseRoadUrl,
+      "緑の森の奥（昼・通常）": DeepGreenForestUrl,
+      "緑の森の奥（昼・マナ視覚化）": ForestManaVisionUrl,
+      "森の中の澄んだ湖畔（昼）": ClearForestLakeUrl,
+      "夜の暗い森（深夜）": PitchDarkForestUrl,
+      "黒い森（焼けた魔の森）": ScorchedBlackForestUrl,
+      "飛空挺の甲板（夕暮れ）": AirshipDeckSunsetUrl,
+      "テッドの豪邸の客室（夜・炎上）": TedMansionFireUrl,
+      "女神イシュイルの神殿・外観（荒廃）": IshuilTempleRuinsUrl,
+      "女神イシュイルの神殿・内部（祭壇）": IshuilTempleAltarUrl
+    },
+    items: {
+      "破滅の石（女神イシュイルの宝珠）": {
+        key: "破滅の石（女神イシュイルの宝珠）",
+        name: "破滅の石（女神イシュイルの宝珠）",
+        imageUrl: StoneOfRuinUrl
+      },
+      "破滅の石のペンダント（ラストのオチ用）": {
+        key: "破滅の石のペンダント（ラストのオチ用）",
+        name: "破滅の石のペンダント（ラストのオチ用）",
+        imageUrl: StoneOfRuinPendantUrl
+      },
+      "「龍の門」の紋章バッジ": {
+        key: "「龍の門」の紋章バッジ",
+        name: "「龍の門」の紋章バッジ",
+        imageUrl: DragonGateEmblemUrl
+      },
+      "イシューの髪留め紐": {
+        key: "イシューの髪留め紐",
+        name: "イシューの髪留め紐",
+        imageUrl: IssueHairTieUrl
+      },
+      "ぬいぐるみ版ジーンの幻影（ギャグ演出用）": {
+        key: "ぬいぐるみ版ジーンの幻影（ギャグ演出用）",
+        name: "ぬいぐるみ版ジーンの幻影（ギャグ演出用）",
+        imageUrl: PlushJeanDollUrl
+      },
+      "白墨（チョーク）とミニ黒板の図解": {
+        key: "白墨（チョーク）とミニ黒板の図解",
+        name: "白墨（チョーク）とミニ黒板の図解",
+        imageUrl: ChalkBlackboardManaUrl
+      },
+      "古びた儀式用の短剣": {
+        key: "古びた儀式用の短剣",
+        name: "古びた儀式用の短剣",
+        imageUrl: RitualSilverDaggerUrl
+      },
+      "通信用の手鏡": {
+        key: "通信用の手鏡",
+        name: "通信用の手鏡",
+        imageUrl: MagicCommunicationMirrorUrl
+      }
     }
   },
   "ぬうぼうさん": {
